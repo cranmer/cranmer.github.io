@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en" prefix="og: http://ogp.me/ns# fb: https://www.facebook.com/2008/fbml">
+<head>
+    <title>Unfolding a Hypercube - Theory And Practice</title>
+    <!-- Using the latest rendering mode for IE -->
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+
+<link rel="canonical" href="https://theoryandpractice.org/drafts/unfolding-a-hypercube.html">
+
+        <meta name="author" content="Kyle Cranmer" />
+        <meta name="keywords" content="math,geometry,Claude,agentic AI" />
+        <meta name="description" content="A new interface for the 4D Rubik&#39;s cube that lays the puzzle out flat — eight ordinary Rubik&#39;s cubes in a solid cross — next to the projection everyone else draws." />
+
+        <meta property="og:site_name" content="Theory And Practice" />
+        <meta property="og:type" content="article"/>
+        <meta property="og:title" content="Unfolding a Hypercube"/>
+        <meta property="og:url" content="https://theoryandpractice.org/drafts/unfolding-a-hypercube.html"/>
+        <meta property="og:description" content="A new interface for the 4D Rubik&#39;s cube that lays the puzzle out flat — eight ordinary Rubik&#39;s cubes in a solid cross — next to the projection everyone else draws."/>
+        <meta property="article:published_time" content="2026-08-10" />
+            <meta property="article:section" content="Blog" />
+            <meta property="article:tag" content="math" />
+            <meta property="article:tag" content="geometry" />
+            <meta property="article:tag" content="Claude" />
+            <meta property="article:tag" content="agentic AI" />
+            <meta property="article:author" content="Kyle Cranmer" />
+            <meta property="og:image"
+                  content="https://theoryandpractice.org/images/TheoryAndPractice-logo-byline-wide.png"/>
+
+    <meta name="twitter:dnt" content="on">
+    <meta name="twitter:card" content="summary">
+        <meta name="twitter:site" content="@kylecranmer">
+        <meta name="twitter:creator" content="@kylecranmer">
+    <meta name="twitter:domain" content="https://theoryandpractice.org">
+            <meta property="twitter:image"
+                  content="https://theoryandpractice.org/images/TheoryAndPractice-logo-byline-wide.png"/>
+
+
+    <!-- Bootstrap -->
+        <link rel="stylesheet" href="https://theoryandpractice.org/theme/css/bootstrap.flatly.min.css" type="text/css"/>
+    <link href="https://theoryandpractice.org/theme/css/font-awesome.min.css" rel="stylesheet">
+
+    <link href="https://theoryandpractice.org/theme/css/pygments/default.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://theoryandpractice.org/theme/css/style.css" type="text/css"/>
+
+
+        <link href="https://theoryandpractice.org/feeds/all.atom.xml" type="application/atom+xml" rel="alternate"
+              title="Theory And Practice ATOM Feed"/>
+
+        <link href="https://theoryandpractice.org/feeds/blog.atom.xml" type="application/atom+xml" rel="alternate"
+              title="Theory And Practice Blog ATOM Feed"/>
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-3337202-1"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+
+        gtag('config', UA-3337202-1);
+    </script>
+    <!-- End Google Analytics Code -->
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','');</script>
+    <!-- End Google Tag Manager -->
+
+    <!-- MathJax for LaTeX rendering -->
+    <script>
+    MathJax = {
+        tex: {
+            inlineMath: [['$', '$'], ['\\(', '\\)']],
+            displayMath: [['$$', '$$'], ['\\[', '\\]']],
+            processEscapes: true
+        }
+    };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
+
+</head>
+<body>
+
+<div class="navbar navbar-default navbar-fixed-top" role="navigation">
+    <div class="container">
+        <div class="navbar-header">
+            <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-ex1-collapse">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+            </button>
+            <a href="https://theoryandpractice.org/" class="navbar-brand">
+Theory And Practice            </a>
+        </div>
+        <div class="collapse navbar-collapse navbar-ex1-collapse">
+            <ul class="nav navbar-nav">
+                    <li><a href="/pages/cv.html">CV</a></li>
+                    <li><a href="/selected-publications.html">Publications</a></li>
+                    <li><a href="/presentations.html">Talks</a></li>
+                    <li><a href="/collaborators.html">Group</a></li>
+                    <li><a href="/projects.html">Projects</a></li>
+                    <li><a href="/media.html">Media & Outreach</a></li>
+                        <li class="active">
+                            <a href="https://theoryandpractice.org/category/blog.html">Blog</a>
+                        </li>
+            </ul>
+            <ul class="nav navbar-nav navbar-right">
+              <li><a href="https://theoryandpractice.org/search.html" title="Search"><i class="fa fa-search"></i></a></li>
+            </ul>
+        </div>
+        <!-- /.navbar-collapse -->
+    </div>
+</div> <!-- /.navbar -->
+
+<!-- Banner -->
+<!-- End Banner -->
+
+<!-- Content Container -->
+<div class="container">
+    <div class="row">
+        <div class="col-sm-9">
+    <section id="content">
+        <article>
+            <header class="page-header">
+                <h1>
+                    <a href="https://theoryandpractice.org/drafts/unfolding-a-hypercube.html"
+                       rel="bookmark"
+                       title="Permalink to Unfolding a Hypercube">
+                        Unfolding a Hypercube
+                    </a>
+                </h1>
+            </header>
+            <div class="entry-content">
+                <div class="panel">
+                    <div class="panel-body">
+<footer class="post-info">
+    <span class="label label-default">Date</span>
+    <span class="published">
+        <i class="fa fa-calendar"></i><time datetime="2026-08-10T00:00:00-05:00"> Mon 10 August 2026</time>
+    </span>
+
+
+
+
+
+<span class="label label-default">Tags</span>
+	<a href="https://theoryandpractice.org/tag/math.html">math</a>
+        /
+	<a href="https://theoryandpractice.org/tag/geometry.html">geometry</a>
+        /
+	<a href="https://theoryandpractice.org/tag/claude.html">Claude</a>
+        /
+	<a href="https://theoryandpractice.org/tag/agentic-ai.html">agentic AI</a>
+    
+</footer><!-- /.post-info -->                    </div>
+                </div>
+                <p>A couple of weeks ago I <a href="https://theoryandpractice.org/2026/07/four-dimensional-rubiks-cube/">ported MagicCube4D to the browser</a>, a
+four-dimensional Rubik's cube that Don Hatch and Melinda Green have been developing since 1988. That
+was a port: the interesting mathematics was already there and my job, with <a href="https://claude.com/claude-code">Claude
+Code</a>, was mostly to move it somewhere people could reach it.</p>
+<p>This is the first part that isn't a port. It's a new way of drawing the puzzle, and as far as I know
+nothing else does it.</p>
+<ul>
+<li><strong>Try it:</strong> <a href="https://theoryandpractice.org/cube4d/hypercube/">theoryandpractice.org/cube4d/hypercube</a></li>
+<li><strong>Source:</strong> <a href="https://github.com/cranmer/cube4d">github.com/cranmer/cube4d</a></li>
+</ul>
+<figure>
+  <a href="https://theoryandpractice.org/cube4d/hypercube/">
+  <img src="https://theoryandpractice.org/images/flattened-hypercube-ui-screenshot.jpg" alt="The same hypercube drawn twice: unfolded into a solid cross on the left, projected from 4D on the right" class="img-responsive center-block">
+  </a>
+  <figcaption class="text-center text-muted small">The same puzzle, in the same position, drawn two ways at once. Left: unfolded into a solid cross. Right: the projection every other version draws.</figcaption>
+</figure>
+
+<h2>A net you can hold</h2>
+<p>Cut a cardboard box along enough edges and it falls flat into a cross of six squares. That shape is
+called a <em>net</em>, and it's the reason a cube is easy to think about even though you can only ever see
+three of its faces at a time: you can lay the whole thing out and look at all six.</p>
+<p>A hypercube has eight cubic cells, and it unfolds the same way — not into a flat cross of squares
+but into a <em>solid</em> cross of cubes. One in the middle, one on each of its six faces, and the eighth
+hanging off the end of one arm, because there's nowhere else to put it. If that shape sounds
+familiar it's because Dalí painted it: the cross in <em>Corpus Hypercubus</em> is an unfolded hypercube.</p>
+<p>Drawn that way, every cell of the puzzle is an ordinary undistorted 3×3×3 Rubik's cube. All eight are
+visible at once. Nothing is foreshortened, nothing is hidden, and there is no cube-inside-a-cube
+weirdness to squint past. Compare the two panes in the image above: they are the same puzzle in the
+same position, and the left one you can just <em>read</em>.</p>
+<h2>What you give up</h2>
+<p>There's a catch, and it's a good one, because it's the reason the unfolded view sits next to a
+projection instead of replacing it.</p>
+<p>A twist of a 4D puzzle is a rotation of four-dimensional space. The net has cut the hypercube along
+precisely the connections a twist turns through — that's what unfolding <em>is</em> — so a twist tears it.
+When you turn a single layer, roughly two thirds of the stickers that move have to jump from one arm
+of the cross to another. Turn the whole puzzle and it's closer to three quarters. No rigid motion in
+the net can carry them; they have to teleport.</p>
+<p>So the net is a beautiful map and a bad film. The projection is the opposite: hard to read at rest,
+honest in motion. Putting them side by side, on one puzzle that twists in both at once, gets you both
+— and watching the two disagree about where a sticker went is, I think, the clearest look at
+four-dimensionality on the whole site.</p>
+<p>That's also why the app lets any pane be either. You can have three panes, and each one chooses its
+own camera, its own arrangement of the cross, and whether it's projected or unfolded. Press the word
+in the corner of a pane to flip it.</p>
+<h2>The part that was nearly free</h2>
+<p>I expected the renderer to be the hard part and it turned out to be almost nothing, for a reason I
+like a lot.</p>
+<p>The existing pipeline takes a point in 4D, rotates it, and divides through by its distance from a 4D
+eye — that division is what makes the projection look the way it does. When you unfold the puzzle,
+every cell lands in the same three-dimensional slice of 4D space, which means the fourth coordinate
+of every point comes out <em>exactly zero</em>. The perspective divide becomes a division by one. The view
+rotation, the framing, and even the click-detection pass all carry on working with no special case at
+all.</p>
+<p>Unfolding the whole puzzle is one boolean and two small arrays of matrices. The same trick, it turns
+out, is what already lets the engine run ordinary 3D Rubik's cubes through its four-dimensional
+machinery: a 3D puzzle is just a 4D one that is flat in the fourth direction.</p>
+<h2>Learning to steer it</h2>
+<p>The controls took three tries and the first two were worse.</p>
+<p>The obvious thing to expose is the arbitrary choices the net makes: <em>which</em> cell goes in the middle,
+<em>which</em> arm gets the extra cube. I built pickers for those. They were accurate and nobody — including
+me, five minutes later — could predict what pressing one would do. I tried shrinking them to
+cyclers. Still unpredictable, just smaller.</p>
+<p>What works is asking the opposite question. Instead of "which cell should be in the middle", the
+buttons say <strong>move the middle cube up, down, left, right, front, back</strong>. Six buttons, each moving the
+middle cube one slot, with a second group of four that rotate it where it stands. Every one of them
+is exactly the whole-puzzle twist that would put it there — so what you press and what you watch are
+the same thing, which is the property the pickers never had.</p>
+<p>Getting the motion to read took a while too, and the fixes were all of the form <em>make it move like a
+thing rather than like a matrix</em>. Cells travel on arcs around the middle cube rather than straight
+lines, because a straight line between two slots a quarter turn apart visibly cuts the corner. The
+one cell that has to cross the whole cross swings out wide and around the back, rather than plowing
+through everything in its way.</p>
+<h2>Four ways to be wrong</h2>
+<p>Four bugs stand out, and what strikes me is that they were four <em>different kinds</em> of wrong. Every one
+of them is written up in the project's <a href="https://github.com/cranmer/cube4d/blob/main/docs/porting-log.md">porting
+log</a>, which I've been keeping as we
+go.</p>
+<p><strong>Half the arrangements were mirror images.</strong> Cells came out inside-out, which reads as bad lighting
+rather than as bad geometry — you know something's off but not what. Three attempted fixes measured
+the wrong quantity. The real fix was structural: stop re-deriving each arrangement from scratch and
+instead hold a <em>rotation</em> applied to one arrangement known to be right. Rotations can't flip
+handedness, so the property became true by construction rather than by a check. The lesson I took:
+the arrangement doesn't determine the handedness, the <em>path taken to reach it</em> does.</p>
+<p><strong>The animation drew shadows instead of cells.</strong> The obvious way to animate a turn is to run the 4D
+rotation through the same machinery a twist uses. Unfolded, that's wrong twice over: mid-turn a cell
+is half out of the slice the net lives in, so what gets drawn is its shadow — it flattens, passes
+through itself, springs back — and it never leaves its slot anyway. Cells are solid cubes in a space
+of their own, so they now travel like solid cubes.</p>
+<p><strong>The buttons composed in the wrong frame.</strong> They're named for places in the cross, and the cross
+never moves, so a press belongs to the cross's frame — not the puzzle's. Composed the other way it's
+right until you press something: after that, each press turns about an axis an earlier press already
+carried somewhere else. One press behaved, the second did something strange, and by the third the
+whole cross was rolling bodily. All of them are real moves of the puzzle; none of them is the one the
+button says.</p>
+<p><strong>Half turns rolled whichever way a sign fell.</strong> A half turn has no shorter way round — both ways are
+the same length and end in the same place — so the code settled the tie arbitrarily and got it right
+about half the time. Against the arc it's riding, a cube reads as <em>slipping</em> rather than turning. The
+only thing with an opinion about which way round is the path itself, so that's what decides now.</p>
+<h2>What the bugs taught me about testing</h2>
+<p>Here's the part I'd want to remember on the next project.</p>
+<p>I found the last two bugs by eye, in the browser, in about a minute each. The test suite — which is
+substantial, over four hundred tests — had missed both. When Claude then wrote a test to catch the
+half-turn bug, that test <em>passed</em> on the broken code.</p>
+<p>The reason was the same in both cases: the test <strong>sampled</strong>. It ran a plausible random sequence of
+button presses and checked the result. But whether a given cell makes a half turn depends on where
+the cross has got to, and the arrangements that go wrong are a minority of a minority. The random
+walk sailed straight past them.</p>
+<p>The fix was to stop sampling and start <strong>enumerating</strong>. There are exactly 192 arrangements the buttons
+can reach. That's a small number! The test now walks all of them and tries all twelve presses from
+each — and it fails on the old code every time. The compass test had a hole of exactly the same
+shape: it checked only the <em>opening</em> layout, which is the one arrangement where the buggy reasoning
+happens to be right.</p>
+<p>I think this generalizes well beyond hypercubes. When a state space is small and finite, "generate a
+plausible example" is a much weaker test than "generate all of them", and it is very easy to write
+the first while believing you've written the second. Being able to say <em>192</em> was the whole difference.</p>
+<h2>Keeping your place</h2>
+<p>One small thing I'm disproportionately pleased with. When you flip a pane between projected and
+unfolded, it stays looking where it was.</p>
+<p>That's harder than it sounds, because the two modes describe an orientation differently: a projection
+points all four axes somewhere on your screen, while the net has folded one of them away, and that
+one has nowhere to point but straight at you. The camera can't simply carry over. What carries over
+is <em>what the axes are doing</em>, which is the thing you're actually reading.</p>
+<p>There's a compass in the corner of each pane showing where the four axes point. It's now the measure
+of the thing as well as the display of it: driving the app automatically and reading the compass
+positions before and after a toggle, they move by 0.000 pixels.</p>
+<h2>What's next</h2>
+<p>Two things, both written down rather than built.</p>
+<p>The obvious one is <strong>animating the fold itself</strong> — watching the projection open into the cross, and
+close back up. Right now the switch is instant. Most of the machinery is already there, and there's a
+<a href="https://github.com/cranmer/cube4d/blob/main/docs/folding-animation.md">plan for it</a> including the
+one part I expect to be fiddly and the reason to build it short before polishing it. If it works,
+it's the thing that would make "these are the same puzzle" self-evident instead of merely true.</p>
+<p>The second is that the unfolded app currently opens the 3×3×3×3 only, which is a scoping decision
+rather than a limitation — every hypercube unfolds into the same cross, whatever it's sliced into.</p>
+<p><em>Everything here is open source, including the <a href="https://github.com/cranmer/cube4d/blob/main/docs/porting-log.md">porting
+log</a> that records the reasoning as
+it happened, mistakes included.</em></p>
+            </div>
+            <!-- /.entry-content -->
+    <hr />
+    <!-- AddThis Button BEGIN -->
+    <div class="addthis_toolbox addthis_default_style">
+            <a class="addthis_button_facebook_like" fb:like:layout="button_count"></a>
+            <a class="addthis_button_tweet"></a>
+            <a class="addthis_button_google_plusone" g:plusone:size="medium"></a>
+    </div>
+    <!-- AddThis Button END -->
+        </article>
+    </section>
+
+        </div>
+        <div class="col-sm-3" id="sidebar">
+            <aside>
+<!-- Sidebar -->
+<section class="well well-sm">
+  <ul class="list-group list-group-flush">
+
+<!-- Sidebar/Recent Posts -->
+<li class="list-group-item">
+  <h4><i class="fa fa-home fa-lg"></i><span class="icon-label">Recent Posts</span></h4>
+  <ul class="list-group" id="recentposts">
+    <li class="list-group-item"><a href="https://theoryandpractice.org/2026/11/pitch-helix/">Pitch Helix</a></li>
+    <li class="list-group-item"><a href="https://theoryandpractice.org/2026/11/travel-map-2026/">Travel Map 2026</a></li>
+    <li class="list-group-item"><a href="https://theoryandpractice.org/2026/07/four-dimensional-rubiks-cube/">A Four-Dimensional Rubik's Cube</a></li>
+    <li class="list-group-item"><a href="https://theoryandpractice.org/2026/04/scalars-are-all-you-need/">Scalars Are All You Need for Multimodal Inference</a></li>
+    <li class="list-group-item"><a href="https://theoryandpractice.org/2025/12/migrating-with-claude/">Migrating with Claude</a></li>
+  </ul>
+</li>
+<!-- End Sidebar/Recent Posts -->
+
+<!-- Sidebar/Social -->
+<li class="list-group-item">
+  <h4><i class="fa fa-home fa-lg"></i><span class="icon-label">Social</span></h4>
+  <ul class="list-group" id="social">
+    <li class="list-group-item"><a href="https://bsky.app/profile/kylecranmer.bsky.social"><i class="fa fa-bluesky fa-lg"></i> Bluesky</a></li>
+    <li class="list-group-item"><a href="http://twitter.com/kylecranmer"><i class="fa fa-twitter-square fa-lg"></i> twitter</a></li>
+    <li class="list-group-item"><a href="https://www.instagram.com/kyle.cranmer/"><i class="fa fa-instagram fa-lg"></i> instagram</a></li>
+    <li class="list-group-item"><a href="http://github.com/cranmer"><i class="fa fa-github-square fa-lg"></i> github</a></li>
+    <li class="list-group-item"><a href="http://www.linkedin.com/in/kylecranmer"><i class="fa fa-linkedin-square fa-lg"></i> linkedin</a></li>
+    <li class="list-group-item"><a href="https://www.youtube.com/channel/UCKl2VoIJiPYp3QhuK22b7xQ"><i class="fa fa-youtube-square fa-lg"></i> youtube</a></li>
+    <li class="list-group-item"><a href="https://inspirehep.net/literature?sort=mostrecent&size=25&page=1&q=a%3Ak.s.cranmer.1%20and%20ac%201-%3E10&ui-citation-summary=true"><i class="fa fa-inspire fa-lg"></i> INSPIRE</a></li>
+    <li class="list-group-item"><a href="http://scholar.google.com/citations?user=EZjSxgwAAAAJ"><i class="fa fa-google-scholar fa-lg"></i> Google Scholar</a></li>
+    <li class="list-group-item"><a href="https://orcid.org/0000-0002-5769-7094"><i class="fa fa-orcid fa-lg"></i> ORCiD</a></li>
+  </ul>
+</li>
+<!-- End Sidebar/Social -->
+
+<!-- Sidebar/Links -->
+<li class="list-group-item">
+  <h4><i class="fa fa-external-link-square fa-lg"></i><span class="icon-label">Links</span></h4>
+  <ul class="list-group" id="links">
+    <li class="list-group-item">
+      <a href="https://theoryandpractice.org/stats-ds-book/intro.html" target="_blank">Stats & Data Science Book</a>
+    </li>
+    <li class="list-group-item">
+      <a href="https://dsi.wisc.edu" target="_blank">Data Science Institute</a>
+    </li>
+    <li class="list-group-item">
+      <a href="https://www.physics.wisc.edu/directory/cranmer-kyle/" target="_blank">My UW Physics webpage</a>
+    </li>
+    <li class="list-group-item">
+      <a href="https://iris-hep.org/" target="_blank">IRIS-HEP</a>
+    </li>
+    <li class="list-group-item">
+      <a href="https://en.wikipedia.org/wiki/Kyle_Cranmer" target="_blank">Wikipedia</a>
+    </li>
+  </ul>
+</li>
+<!-- End Sidebar/Links -->
+  </ul>
+</section>
+<!-- End Sidebar -->            </aside>
+        </div>
+    </div>
+</div>
+<!-- End Content Container -->
+
+<footer>
+   <div class="container">
+      <hr>
+      <div class="row">
+         <div class="col-xs-10">&copy; 2026 Kyle Cranmer
+            &middot; Powered by <a href="https://github.com/getpelican/pelican-themes/tree/master/pelican-bootstrap3" target="_blank">pelican-bootstrap3</a>,
+            <a href="http://docs.getpelican.com/" target="_blank">Pelican</a>,
+            <a href="http://getbootstrap.com" target="_blank">Bootstrap</a>                <p><small>  <a rel="license" href="https://creativecommons.org/licenses/by-nc/4.0/deed.en"><img alt="Creative Commons License" style="border-width:0" src="//i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a>
+    Content
+  licensed under a <a rel="license" href="https://creativecommons.org/licenses/by-nc/4.0/deed.en">Creative Commons Attribution-NonCommercial 4.0 International License</a>, except where indicated otherwise.
+</small></p>
+         </div>
+         <div class="col-xs-2"><p class="pull-right"><i class="fa fa-arrow-up"></i> <a href="#">Back to top</a></p></div>
+      </div>
+   </div>
+</footer>
+<script src="https://theoryandpractice.org/theme/js/jquery.min.js"></script>
+
+<!-- Include all compiled plugins (below), or include individual files as needed -->
+<script src="https://theoryandpractice.org/theme/js/bootstrap.min.js"></script>
+
+<!-- Enable responsive features in IE8 with Respond.js (https://github.com/scottjehl/Respond) -->
+<script src="https://theoryandpractice.org/theme/js/respond.min.js"></script>
+
+
+
+
+        <script type="text/javascript">var addthis_config = {"data_track_addressbar": true};</script>
+    <script type="text/javascript" src="//s7.addthis.com/js/300/addthis_widget.js#pubid=ra-5332e76b5340f5f3"></script>
+</body>
+</html>
